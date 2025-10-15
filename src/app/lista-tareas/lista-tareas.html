@@ -1,0 +1,13 @@
+<div>
+  <ul>
+    <li *ngFor="let tarea of tareas(); let i = index; trackBy: trackByIndex">
+      {{ tarea }}
+      <button class="btn" (click)="eliminarTarea(i)" title="Eliminar">X</button>
+    </li>
+  </ul>
+
+  <div style="margin-top:8px;">
+    <input #nuevo placeholder="Nueva tarea" />
+    <button class="btn" (click)="agregar(nuevo)">Añadir</button>
+  </div>
+</div>

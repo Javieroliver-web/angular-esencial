@@ -1,0 +1,13 @@
+<div>
+  <div
+    [class.alerta-importante]="esImportante()"
+    [style.fontSize.px]="esImportante() ? 20 : 16"
+    style="padding:8px; border-radius:4px;"
+  >
+    Mensaje de alerta.
+  </div>
+
+  <button class="btn" (click)="cambiarImportancia()" style="margin-top:8px;">
+    Cambiar importancia
+  </button>
+</div>

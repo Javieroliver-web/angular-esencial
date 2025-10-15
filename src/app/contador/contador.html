@@ -1,0 +1,18 @@
+<div>
+  <p>Conteo: <strong>{{ conteo() }}</strong></p>
+
+  <button class="btn" (click)="incrementar()" [disabled]="limiteMaximo()">
+    Incrementar
+  </button>
+
+  <button class="btn" (click)="decrementar()">
+    Decrementar
+  </button>
+  <h3>{{ contadorService.numero }}</h3>
+  <div *ngIf="limiteMaximo(); else puedeSeguir" style="margin-top:8px; color: #b02a37;">
+    ¡Límite alcanzado!
+  </div>
+  <ng-template #puedeSeguir>
+    <div style="margin-top:8px; color: #0f5132;">Puedes seguir contando.</div>
+  </ng-template>
+</div>

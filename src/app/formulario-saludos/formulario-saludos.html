@@ -1,0 +1,28 @@
+<div>
+  <div style="display:flex; gap:8px; margin-bottom:8px;">
+    <input
+      type="text"
+      placeholder="Nombre"
+      [value]="nombre()"
+      (input)="nombre.set($event.target.value)"
+    />
+    <input
+      type="text"
+      placeholder="Apellido"
+      [value]="apellido()"
+      (input)="apellido.set($event.target.value)"
+    />
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <button class="btn" (click)="reset()">Reset</button>
+  </div>
+
+  <h1 *ngIf="(nombre().trim() !== '') || (apellido().trim() !== '')">
+    {{ saludoCompleto() }}
+  </h1>
+
+  <div *ngIf="nombre().trim() === '' && apellido().trim() === ''" style="color:#6c757d;">
+    Introduce tu nombre o apellido para ver el saludo.
+  </div>
+</div>
